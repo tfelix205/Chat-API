@@ -10,4 +10,9 @@ router.get("/:conversationId", async (req, res) => {
     res.json(messages);
 });
 
+router.get("/all", async (req, res) => {
+    const messages = await Message.findAll();
+    res.json(messages);
+})
+
 module.exports = router;
